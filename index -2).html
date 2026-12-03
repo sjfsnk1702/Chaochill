@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>經典台灣味！你是哪一派！｜超秋寶寶專屬測驗</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* 呼應照片木托盤與粗陶碗的溫潤質感配色 */
+    body {
+      background: linear-gradient(135deg, #f5efe6 0%, #e6d7c3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #2c1e16;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 450px;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(92, 58, 33, 0.14);
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid #efe6da;
+      transition: all 0.3s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 首頁樣式 */
+    .brand-badge {
+      display: inline-block;
+      background: #6b4226;
+      color: #fdf8f2;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.8px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      color: #2c1e16;
+      font-weight: 900;
+    }
+
+    .desc {
+      font-size: 16px;
+      color: #6e5849;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    /* 按鈕樣式 */
+    .btn-primary {
+      background: #8c4a27;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover {
+      background: #6e371a;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-map {
+      background: #2e6f40;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-map:hover {
+      background: #235731;
+    }
+
+    .btn-secondary {
+      background: #f5efe6;
+      color: #5c4332;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      background: #ebe0d1;
+    }
+
+    /* 答題頁樣式 */
+    .progress-wrapper {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .progress-text {
+      font-size: 13px;
+      color: #7a6252;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #f3ece2;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #8c4a27;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      text-align: left;
+      color: #2c1e16;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #fcfaf7;
+      border: 2px solid #eadfd1;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 15px;
+      text-align: left;
+      color: #3d2c22;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1.4;
+    }
+    .option-btn:hover {
+      border-color: #8c4a27;
+      background: #f9f1e6;
+      color: #6e371a;
+    }
+
+    /* 結果頁派別頭銜、實拍圖與套餐樣式 */
+    .faction-badge {
+      display: inline-block;
+      background: #f7ebd9;
+      color: #8c4a27;
+      border: 1.5px solid #d9b99b;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .faction-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #6b381a;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* 實拍美食主圖容器 */
+    .hero-image-box {
+      width: 100%;
+      height: 200px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(44, 30, 22, 0.12);
+      border: 2px solid #efe6da;
+      display: none; /* 有設定圖片時自動顯示 */
+    }
+    .hero-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center; /* 讓左側的牛肉麵與三碟小菜完整居中呈現 */
+    }
+
+    .combo-subtitle {
+      font-size: 14px;
+      font-weight: bold;
+      color: #5c4332;
+      margin-bottom: 14px;
+    }
+
+    .combo-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .combo-item-card {
+      display: flex;
+      align-items: center;
+      background: #faf5ee;
+      border: 1.5px solid #e6d5c1;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .combo-item-emoji {
+      font-size: 32px;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .combo-item-info {
+      flex: 1;
+    }
+
+    .combo-item-role {
+      font-size: 11px;
+      font-weight: bold;
+      color: #8c4a27;
+      letter-spacing: 0.5px;
+    }
+
+    .combo-item-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2c1e16;
+      margin: 2px 0;
+    }
+
+    .combo-item-note {
+      font-size: 13px;
+      color: #6e5849;
+    }
+
+    .result-box {
+      background: #f9f6f2;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4a382c;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 畫面 1：首頁 -->
+    <div id="start-screen" class="screen active">
+      <span class="brand-badge">✨ 超秋寶寶專屬測驗</span>
+      <h1>經典台灣味！<br>你是哪一派！</h1>
+      <p class="desc">超秋寶寶專屬測驗來啦，快來尋找你的本命台味美食！</p>
+      <button class="btn-primary" onclick="startQuiz()">立即測出我的台味派別</button>
+    </div>
+
+    <!-- 畫面 2：答題頁 -->
+    <div id="quiz-screen" class="screen">
+      <div class="progress-wrapper">
+        <div class="progress-text">
+          <span id="question-counter">第 1 題 / 共 6 題</span>
+          <span id="progress-percent">17%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="question-title" class="question-title">題目載入中...</div>
+      <div id="options-list" class="options-list"></div>
+    </div>
+
+    <!-- 畫面 3：結果頁 -->
+    <div id="result-screen" class="screen">
+      <div class="faction-badge">超秋寶寶認證派別</div>
+      <div id="faction-title" class="faction-title">【清燉牛肉麵霸主】</div>
+      
+      <!-- 實拍美食圖片展示框 -->
+      <div id="hero-image-box" class="hero-image-box">
+        <img id="hero-image" src="" alt="本命台味美食">
+      </div>
+
+      <div id="combo-subtitle" class="combo-subtitle">今日命定組合：牛肉麵 ＋ 燙青菜 ＋ 紅茶</div>
+      <div id="combo-cards" class="combo-cards"></div>
+      <div id="result-desc" class="result-box">派別解析載入中...</div>
+
+      <button class="btn-primary" onclick="shareResult()">複製我的派別與菜單分享</button>
+      <button class="btn-map" onclick="searchNearby()">📍 搜尋附近本命美食店家</button>
+      <button class="btn-secondary" onclick="restartQuiz()">再測一次看看別派！</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 12 項指定餐點資料庫（可在此為各派別綁定實拍圖片檔名）
+    // ==========================================
+    const menuItems = {
+      egg_crepe: {
+        name: "蛋餅",
+        category: "main",
+        role: "本命主食",
+        faction: "經典台式蛋餅宗主",
+        emoji: "🌯",
+        image: "", // 未來若有蛋餅照片可填入檔名，例如 "egg-crepe.jpg"
+        note: "外酥內軟、淋上醬油膏最對味"
+      },
+      braised_pork_rice_s: {
+        name: "肉燥飯(小)",
+        category: "main",
+        role: "本命主食",
+        faction: "靈魂肉燥信徒",
+        emoji: "🍚",
+        image: "",
+        note: "份量剛剛好，留點胃空間配小菜"
+      },
+      braised_pork_rice_l: {
+        name: "肉燥飯(大)",
+        category: "main",
+        role: "本命主食",
+        faction: "靈魂肉燥信徒",
+        emoji: "🍛",
+        image: "",
+        note: "大碗才過癮，油亮肉燥直接扒光"
+      },
+      beef_noodle: {
+        name: "牛肉麵",
+        category: "main",
+        role: "本命主食",
+        faction: "清燉牛肉麵霸主",
+        emoji: "🍜",
+        image: "beef-noodle.jpg", // 綁定你上傳的牛肉麵實拍圖！
+        note: "大塊軟嫩牛肉配甘醇清燉湯頭，佐酸菜與辣椒最道地"
+      },
+      radish_cake: {
+        name: "蘿蔔糕",
+        category: "main",
+        role: "本命主食",
+        faction: "香煎蘿蔔糕教主",
+        emoji: "🧈",
+        image: "",
+        note: "雙面煎得恰恰焦香，軟嫩又順口"
+      },
+      braised_pork_noodle: {
+        name: "肉燥麵",
+        category: "main",
+        role: "本命主食",
+        faction: "靈魂肉燥信徒",
+        emoji: "🍝",
+        image: "",
+        note: "紅蔥頭油蔥拌麵，滑順涮嘴一吸就上癮"
+      },
+
+      // 【配菜 / 點心類 Side】
+      luwei_platter: {
+        name: "滷味拼盤",
+        category: "side",
+        role: "神級配角",
+        emoji: "🍢",
+        note: "豆干海帶滷蛋一次滿足，加辣更升級"
+      },
+      blanched_veggies: {
+        name: "燙青菜",
