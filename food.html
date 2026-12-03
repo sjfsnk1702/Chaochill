@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>經典台灣味！你是哪一派！｜超秋寶寶專屬測驗</title>
+
+  <meta property="og:title" content="經典台灣味！你是哪一派！｜超秋寶寶專屬測驗">
+  <meta property="og:description" content="超秋寶寶專屬測驗來啦，快來尋找你的本命台味美食！">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="beef-noodle.jpg">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5efe6 0%, #e6d7c3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #2c1e16;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 450px;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(92, 58, 33, 0.14);
+      padding: 30px 22px;
+      text-align: center;
+      border: 1px solid #efe6da;
+      transition: all 0.3s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: #6b4226;
+      color: #fdf8f2;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.8px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      color: #2c1e16;
+      font-weight: 900;
+    }
+
+    .desc {
+      font-size: 16px;
+      color: #6e5849;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #8c4a27;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover {
+      background: #6e371a;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-map {
+      background: #2e6f40;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-map:hover {
+      background: #235731;
+    }
+
+    .btn-secondary {
+      background: #f5efe6;
+      color: #5c4332;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      background: #ebe0d1;
+    }
+
+    .progress-wrapper {
+      margin-bottom: 22px;
+      text-align: left;
+    }
+    .progress-text {
+      font-size: 13px;
+      color: #7a6252;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #f3ece2;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #8c4a27;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      text-align: left;
+      color: #2c1e16;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #fcfaf7;
+      border: 2px solid #eadfd1;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 15px;
+      text-align: left;
+      color: #3d2c22;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1.45;
+    }
+    .option-btn:hover, .option-btn:active {
+      border-color: #8c4a27;
+      background: #f9f1e6;
+      color: #6e371a;
+    }
+
+    .faction-badge {
+      display: inline-block;
+      background: #f7ebd9;
+      color: #8c4a27;
+      border: 1.5px solid #d9b99b;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .faction-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #6b381a;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-image-box {
+      width: 100%;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(44, 30, 22, 0.12);
+      border: 2px solid #efe6da;
+      display: none;
+    }
+    .hero-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+
+    .combo-subtitle {
+      font-size: 14px;
+      font-weight: bold;
+      color: #5c4332;
+      margin-bottom: 14px;
+    }
+
+    .combo-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .combo-item-card {
+      display: flex;
+      align-items: center;
+      background: #faf5ee;
+      border: 1.5px solid #e6d5c1;
+      border-radius: 16px;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    .combo-item-emoji {
+      font-size: 30px;
+      margin-right: 13px;
+      flex-shrink: 0;
+    }
+
+    .combo-item-info {
+      flex: 1;
+    }
+
+    .combo-item-role {
+      font-size: 11px;
+      font-weight: bold;
+      color: #8c4a27;
+      letter-spacing: 0.5px;
+    }
+
+    .combo-item-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2c1e16;
+      margin: 2px 0;
+    }
+
+    .combo-item-note {
+      font-size: 13px;
+      color: #6e5849;
+    }
+
+    .result-box {
+      background: #f9f6f2;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4a382c;
+      margin-bottom: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(44, 30, 22, 0.92);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 畫面 1：首頁 -->
+    <div id="start-screen" class="screen active">
+      <span class="brand-badge">✨ 超秋寶寶專屬測驗</span>
+      <h1>經典台灣味！<br>你是哪一派！</h1>
+      <p class="desc">超秋寶寶專屬測驗來啦，快來尋找你的本命台味美食！</p>
+      <button type="button" id="start-btn" class="btn-primary">立即測出我的台味派別</button>
+    </div>
+
+    <!-- 畫面 2：答題頁 -->
+    <div id="quiz-screen" class="screen">
+      <div class="progress-wrapper">
+        <div class="progress-text">
+          <span id="question-counter">第 1 題 / 共 6 題</span>
+          <span id="progress-percent">17%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="question-title" class="question-title">題目載入中...</div>
+      <div id="options-list" class="options-list"></div>
+    </div>
+
+    <!-- 畫面 3：結果頁 -->
+    <div id="result-screen" class="screen">
+      <div class="faction-badge">超秋寶寶認證派別</div>
+      <div id="faction-title" class="faction-title">【清燉牛肉麵霸主】</div>
+      
+      <div id="hero-image-box" class="hero-image-box">
+        <img id="hero-image" src="" alt="本命台味美食">
+      </div>
+
+      <div id="combo-subtitle" class="combo-subtitle">今日命定組合：牛肉麵 ＋ 燙青菜 ＋ 紅茶</div>
+      <div id="combo-cards" class="combo-cards"></div>
+      <div id="result-desc" class="result-box">派別解析載入中...</div>
+
+      <button type="button" id="share-btn" class="btn-primary">分享我的派別與本命菜單</button>
+      <button type="button" id="map-btn" class="btn-map">📍 搜尋附近本命美食店家</button>
+      <button type="button" id="restart-btn" class="btn-secondary">再測一次看看別派！</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">已複製結果！</div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const menuItems = {
+        egg_crepe: {
+          name: "蛋餅",
+          category: "main",
+          role: "本命主食",
+          faction: "經典台式蛋餅宗主",
+          emoji: "🌯",
+          image: "",
+          note: "外酥內軟、淋上醬油膏最對味"
+        },
+        braised_pork_rice_s: {
+          name: "肉燥飯(小)",
+          category: "main",
+          role: "本命主食",
+          faction: "靈魂肉燥信徒",
+          emoji: "🍚",
+          image: "",
+          note: "份量剛剛好，留點胃空間配小菜"
+        },
+        braised_pork_rice_l: {
+          name: "肉燥飯(大)",
+          category: "main",
+          role: "本命主食",
+          faction: "靈魂肉燥信徒",
+          emoji: "🍛",
+          image: "",
+          note: "大碗才過癮，油亮肉燥直接扒光"
+        },
+        beef_noodle: {
+          name: "牛肉麵",
+          category: "main",
+          role: "本命主食",
+          faction: "清燉牛肉麵霸主",
+          emoji: "🍜",
+          image: "beef-noodle.jpg",
+          fallbackImage: "牛肉面写真3.jpg",
+          note: "大塊軟嫩牛肉配甘醇清燉湯頭，佐酸菜與辣椒最道地"
+        },
+        radish_cake: {
+          name: "蘿蔔糕",
+          category: "main",
+          role: "本命主食",
+          faction: "香煎蘿蔔糕教主",
+          emoji: "🧈",
+          image: "",
+          note: "雙面煎得恰恰焦香，軟嫩又順口"
+        },
+        braised_pork_noodle: {
+          name: "肉燥麵",
+          category: "main",
+          role: "本命主食",
+          faction: "靈魂肉燥信徒",
+          emoji: "🍝",
+          image: "",
+          note: "紅蔥頭油蔥拌麵，滑順涮嘴一吸就上癮"
+        },
+        luwei_platter: {
+          name: "滷味拼盤",
+          category: "side",
+          role: "神級配角",
+          emoji: "🍢",
+          note: "豆干海帶滷蛋一次滿足，加辣更升級"
+        },
+        blanched_veggies: {
+          name: "燙青菜",
+          category: "side",
+          role: "神級配角",
+          emoji: "🥬",
+          note: "淋點蒜泥與肉燥汁，營養均衡不罪惡"
+        },
+        hash_brown: {
+          name: "薯餅",
+          category: "side",
+          role: "酥脆點心",
+          emoji: "🥔",
+          note: "金黃酥脆馬鈴薯香，簡單卻超療癒"
+        },
+        cheese_hash_brown_tower: {
+          name: "起司薯餅塔",
+          category: "side",
+          role: "邪惡點心",
+          emoji: "🧀",
+          note: "雙層薯餅夾爆漿起司與嫩蛋，邪惡度滿分"
+        },
+        black_tea: {
+          name: "紅茶",
+          category: "drink",
+          role: "靈魂飲品",
+          faction: "台味古早飲品大王",
+          emoji: "🥤",
+          image: "",
+          note: "古早味決明子茶香，清爽解膩第一名"
+        },
+        winter_melon_tea: {
+          name: "冬瓜茶",
+          category: "drink",
+          role: "靈魂飲品",
+          faction: "台味古早飲品大王",
+          emoji: "🧊",
+          image: "",
+          note: "熬煮焦糖清甜感，喝一口瞬間降溫"
+        }
+      };
+
+      const factionDescriptions = {
+        "靈魂肉燥信徒": "你擁有最純正的台灣小吃靈魂！對你來說，油亮噴香、肥瘦相間的古早味肉燥滷汁才是真正的人間美味，無論拌飯或拌麵都能讓你瞬間能量滿格！",
+        "清燉牛肉麵霸主": "你對美食有著極高標準與霸氣講究！湯頭要甘醇清甜、蘿蔔要入味、牛肉要大塊軟嫩，再搭上蔥花、酸菜與特調辣椒，唯有這碗真材實料的經典牛肉麵才配得上你的挑剔味蕾！",
+        "台味古早飲品大王": "你深諳「飲料才是整頓飯的本體」！無論吃什麼台味小吃，手裡一定要握著一杯冰涼順口的古早味紅茶或冬瓜茶，一口美食一口茶飲才是最高享受！",
+        "經典台式蛋餅宗主": "你熱愛自由百搭、外酥內軟的幸福口感！台式蛋餅對你而言不只是早餐，而是從早到晚都能帶來療癒感的神級美味，淋上醬油膏與辣醬更是無敵！",
+        "香煎蘿蔔糕教主": "你懂得欣賞樸實卻讓人上癮的真功夫！外皮煎得金黃恰恰、內裡綿密帶有清甜蘿蔔絲的蘿蔔糕，越簡單的食材越能吃出你內行老饕的品味！"
+      };
+
+      const questions = [
+        {
+          question: "1. 此刻你的肚子餓程度與戰鬥力比較接近哪一種？",
+          options: [
+            {
+              text: "餓到可以吞下一頭牛！今天要點滿「主食＋配菜＋飲料」全套才行",
+              items: ["braised_pork_rice_l", "beef_noodle", "luwei_platter", "cheese_hash_brown_tower"],
+              comboSize: 3,
+              drinkFocus: false
+            },
+            {
+              text: "正常微餓，想吃一份本命主食再搭一樣小點心或飲料就好",
+              items: ["braised_pork_rice_s", "braised_pork_noodle", "egg_crepe", "radish_cake"],
+              comboSize: 2,
+              drinkFocus: false
+            },
+            {
+              text: "不太餓但嘴巴好饞！只想喝杯冰涼古早味飲料配點小點心",
+              items: ["black_tea", "winter_melon_tea", "cheese_hash_brown_tower", "hash_brown"],
+              comboSize: 2,
+              drinkFocus: true
+            },
+            {
+              text: "最近吃太油膩，想吃得清爽均衡一點，有菜有主食剛剛好",
+              items: ["blanched_veggies", "beef_noodle", "egg_crepe", "black_tea"],
+              comboSize: 3,
+              drinkFocus: false
+            }
+          ]
+        },
+        {
+          question: "2. 閉上眼睛想像，現在味蕾最渴望哪一種口感？",
+          options: [
+            {
+              text: "鹹香濃郁的古早味滷汁、紅蔥頭油香與大口扒飯/吸麵感",
+              items: ["braised_pork_rice_l", "braised_pork_rice_s", "braised_pork_noodle", "luwei_platter"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "煎台恰恰的極致焦香！最好還有蛋香或濃郁牽絲起司",
+              items: ["egg_crepe", "radish_cake", "cheese_hash_brown_tower", "hash_brown"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "甘甜清澈、溫潤順口的湯頭，加上大塊軟嫩牛肉與白蘿蔔",
+              items: ["beef_noodle", "blanched_veggies"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "冰涼解膩、茶香回甘或焦糖清甜的暢快飲品滋味",
+              items: ["black_tea", "winter_melon_tea", "radish_cake"],
+              comboSize: 0,
+              drinkFocus: true
+            }
+          ]
+        },
+        {
+          question: "3. 關於「靈魂主食」，你現在最想把哪一道端上桌？",
+          options: [
+            {
+              text: "古早味肉燥系（大碗/小碗肉燥飯，或油蔥肉燥麵）",
+              items: ["braised_pork_rice_l", "braised_pork_rice_s", "braised_pork_noodle"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "霸氣湯麵系（清燉或紅燒牛肉麵，大口吃肉喝湯）",
+              items: ["beef_noodle"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "煎台經典系（外酥內軟蛋餅，或雙面焦脆蘿蔔糕）",
+              items: ["egg_crepe", "radish_cake"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "飲料才是主角！主食隨意搭個輕巧點心就好",
+              items: ["black_tea", "winter_melon_tea", "egg_crepe"],
+              comboSize: 0,
+              drinkFocus: true
+            }
+          ]
+        },
+        {
+          question: "4. 如果要加點一樣「神級配角」，你會把筷子伸向哪一盤？",
+          options: [
+            {
+              text: "滷得入味、什麼料都有的「滷味拼盤」",
+              items: ["luwei_platter"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "罪惡感爆棚、層次超豐富的「起司薯餅塔」",
+              items: ["cheese_hash_brown_tower"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "簡單純粹、喀滋作響的金黃「薯餅」",
+              items: ["hash_brown"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "外食族必備、均衡一下的「燙青菜」",
+              items: ["blanched_veggies"],
+              comboSize: 0,
+              drinkFocus: false
+            }
+          ]
+        },
+        {
+          question: "5. 吃台式小吃絕不能少的「靈魂飲品」，你選哪一杯？",
+          options: [
+            {
+              text: "茶香厚實、微糖去冰最解膩的「古早味紅茶」",
+              items: ["black_tea"],
+              comboSize: 0,
+              drinkFocus: true
+            },
+            {
+              text: "香甜順口、帶著濃郁焦糖香氣的「冬瓜茶」",
+              items: ["winter_melon_tea"],
+              comboSize: 0,
+              drinkFocus: true
+            },
+            {
+              text: "吃重口味肉燥/滷味，必須配一杯冰涼冬瓜茶！",
+              items: ["winter_melon_tea", "luwei_platter", "braised_pork_rice_l"],
+              comboSize: 0,
+              drinkFocus: false
+            },
+            {
+              text: "吃蛋餅/蘿蔔糕/薯餅，絕對要配古早味紅茶！",
+              items: ["black_tea", "egg_crepe", "radish_cake"],
+              comboSize: 0,
+              drinkFocus: false
+            }
+          ]
+        },
+        {
+          question: "6. 最後一題！超秋寶寶今天想怎麼享受這一餐？",
+          options: [
+            {
+              text: "「小孩子才做選擇，我全都要！」（主食＋配菜＋飲料 3 件全滿）",
+              items: ["braised_pork_rice_l", "luwei_platter", "black_tea"],
+              comboSize: 3,
+              drinkFocus: false
+            },
+            {
+              text: "「經典 1＋1 剛剛好」（2 件組合，吃飽不撐最舒服）",
+              items: ["egg_crepe", "braised_pork_noodle", "winter_melon_tea"],
+              comboSize: 2,
+              drinkFocus: false
+            },
+            {
+              text: "「煎台老饕儀式感」（蛋餅或蘿蔔糕＋薯餅系＋紅茶）",
+              items: ["egg_crepe", "radish_cake", "cheese_hash_brown_tower", "black_tea"],
+              comboSize: 3,
+              drinkFocus: false
+            },
+            {
+              text: "「清燉湯頭與小菜控」（牛肉麵＋燙青菜＋滷味拼盤）",
+              items: ["beef_noodle", "blanched_veggies", "luwei_platter"],
+              comboSize: 3,
+              drinkFocus: false
+            }
+          ]
+        }
+      ];
+
+      let currentQuestionIndex = 0;
+      let scores = {};
+      let preferredSize = 3;
+      let drinkFocusCount = 0;
+      let currentFactionTitle = "";
+      let currentComboNames = [];
+
+      function resetState() {
+        scores = {};
+        for (const key of Object.keys(menuItems)) {
+          scores[key] = 0;
+        }
+        preferredSize = 3;
+        drinkFocusCount = 0;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+      }
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        resetState();
+        showScreen('quiz-screen');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = questions[currentQuestionIndex];
+        const total = questions.length;
+        const progress = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+        document.getElementById('question-counter').innerText = `第 ${currentQuestionIndex + 1} 題 / 共 ${total} 題`;
+        document.getElementById('progress-percent').innerText = `${progress}%`;
+        document.getElementById('progress-fill').style.width = `${progress}%`;
+        document.getElementById('question-title').innerText = q.question;
+
+        const optionsList = document.getElementById('options-list');
+        optionsList.innerHTML = '';
+
+        q.options.forEach(option => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerText = option.text;
+          btn.addEventListener('click', () => selectOption(option));
+          optionsList.appendChild(btn);
+        });
+      }
+
+      function selectOption(option) {
+        option.items.forEach(itemKey => {
+          if (scores[itemKey] !== undefined) {
+            scores[itemKey] += 1;
+          }
+        });
+
+        if (option.comboSize === 2 || option.comboSize === 3) {
+          preferredSize = option.comboSize;
+        }
+
+        if (option.drinkFocus) {
+          drinkFocusCount += 1;
+        }
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+          renderQuestion();
+        } else {
+          generateComboResult();
+        }
+      }
+
+      function pickTopFromCategory(category) {
+        let maxScore = -1;
+        let candidates = [];
+
+        for (const [key, item] of Object.entries(menuItems)) {
+          if (item.category === category) {
+            const s = scores[key];
+            if (s > maxScore) {
+              maxScore = s;
+              candidates = [key];
+            } else if (s === maxScore) {
+              candidates.push(key);
+            }
+          }
+        }
+        const chosenKey = candidates[Math.floor(Math.random() * candidates.length)];
+        return { key: chosenKey, score: maxScore, ...menuItems[chosenKey] };
+      }
+
+      function generateComboResult() {
+        const topMain = pickTopFromCategory("main");
+        const topSide = pickTopFromCategory("side");
+        const topDrink = pickTopFromCategory("drink");
+
+        let selectedCombo = [];
+        let heroItem = topMain;
+
+        const isDrinkKing = drinkFocusCount >= 3 && topDrink.score >= topMain.score;
+
+        if (isDrinkKing) {
+          currentFactionTitle = topDrink.faction;
+          heroItem = topDrink;
+          selectedCombo = preferredSize === 3 ? [topDrink, topSide, topMain] : [topDrink, topSide];
+        } else {
+          currentFactionTitle = topMain.faction;
+          heroItem = topMain;
+          if (preferredSize === 3) {
+            selectedCombo = [topMain, topSide, topDrink];
+          } else {
+            selectedCombo = topSide.score >= topDrink.score ? [topMain, topSide] : [topMain, topDrink];
+          }
+        }
+
+        currentComboNames = selectedCombo.map(item => item.name);
+
+        document.getElementById('faction-title').innerText = `【${currentFactionTitle}】`;
+        document.getElementById('combo-subtitle').innerText = `今日命定組合：${currentComboNames.join(" ＋ ")}`;
+
+        const heroBox = document.getElementById('hero-image-box');
+        const heroImg = document.getElementById('hero-image');
+        if (heroItem.image) {
+          heroImg.src = heroItem.image;
+          heroBox.style.display = 'block';
+          heroImg.onerror = () => {
+            if (heroItem.fallbackImage && heroImg.src.indexOf(encodeURIComponent(heroItem.fallbackImage)) === -1) {
+              heroImg.src = heroItem.fallbackImage;
+            } else {
+              heroBox.style.display = 'none';
+            }
+          };
+        } else {
+          heroBox.style.display = 'none';
+        }
+
+        const cardsContainer = document.getElementById('combo-cards');
+        cardsContainer.innerHTML = '';
+
+        selectedCombo.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'combo-item-card';
+          card.innerHTML = `
+            <div class="combo-item-emoji">${item.emoji}</div>
+            <div class="combo-item-info">
+              <div class="combo-item-role">${item.role}</div>
+              <div class="combo-item-name">${item.name}</div>
+              <div class="combo-item-note">${item.note}</div>
+            </div>
+          `;
+          cardsContainer.appendChild(card);
+        });
+
+        const factionDesc = factionDescriptions[currentFactionTitle] || "";
+        document.getElementById('result-desc').innerText =
+          `${factionDesc} 超秋寶寶幫你配好的【${currentComboNames.join(" ＋ ")}】就是你今天的最佳能量組合，現在就去大快朵頤吧！`;
+
+        showScreen('result-screen');
+      }
+
+      function legacyCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast("✅ 已複製專屬派別與菜單，快貼給朋友吧！");
+        } catch (err) {
+          prompt("請長按全選複製以下結果分享給朋友：", text);
+        }
+        document.body.removeChild(textArea);
+      }
+
+      function fallbackCopyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("✅ 已複製專屬派別與菜單，快貼給朋友吧！");
+          }).catch(() => {
+            legacyCopy(text);
+          });
+        } else {
+          legacyCopy(text);
+        }
+      }
+
+      // 綁定所有主要按鈕事件
+      document.getElementById('start-btn').addEventListener('click', startQuiz);
+      document.getElementById('restart-btn').addEventListener('click', startQuiz);
+
+      document.getElementById('map-btn').addEventListener('click', function() {
+        const cleanKeywords = currentComboNames
+          .slice(0, 2)
+          .map(name => name.replace(/\(.*?\)/g, ''))
+          .join(' ');
+        const query = encodeURIComponent(cleanKeywords);
+        window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+      });
+
+      document.getElementById('share-btn').addEventListener('click', function() {
+        const comboStr = currentComboNames.join(" ＋ ");
+        const shareUrl = window.location.href;
+        const shareText = `我在「經典台灣味！你是哪一派！」測出我是【${currentFactionTitle}】！今天的本命台味組合是「${comboStr}」✨ 快來玩超秋寶寶專屬測驗：${shareUrl}`;
+
+        if (navigator.share) {
+          navigator.share({
+            title: '經典台灣味！你是哪一派！',
+            text: shareText,
+            url: shareUrl
+          }).catch(() => {
+            fallbackCopyText(shareText);
+          });
+        } else {
+          fallbackCopyText(shareText);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
